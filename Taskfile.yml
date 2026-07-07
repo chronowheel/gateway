@@ -1,0 +1,12 @@
+version: '3'
+
+dotenv:
+  - .env
+
+tasks:
+  migrations:
+    cmds:
+      - go tool goose -dir internal/migrations postgres up
+  openapi:
+    cmds:
+      - go tool oapi-codegen --config=oapi-codegen.yml openapi.yml

@@ -1,0 +1,494 @@
+openapi: 3.0.4
+
+info:
+  title: Daemon API
+  description: API Specification for Daemon API
+  version: 0.0.1
+
+tags:
+  - name: public
+    description: Public endpoints that do not require authentication
+  - name: private
+    description: Private endpoints that require authentication
+
+paths:
+  /login:
+    post:
+      tags:
+        - public
+      summary: Authenticate user
+      security: []
+      requestBody:
+        description: User credentials
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /projects:
+    post:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Create user project
+      requestBody:
+        description: Project model
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProjectRequest"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateProjectResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Fetch user projects
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Project"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /projects/{id}:
+    get:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Fetch user project
+      parameters:
+        - name: id
+          in: path
+          description: ID of project to fetch
+          required: true
+          schema:
+            $ref: '#/components/schemas/UUID'
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Delete user project
+      parameters:
+        - name: id
+          in: path
+          description: ID of project to delete
+          required: true
+          schema:
+            $ref: '#/components/schemas/UUID'
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Edit user project
+      parameters:
+        - name: id
+          in: path
+          description: ID of project to edit
+          required: true
+          schema:
+            $ref: '#/components/schemas/UUID'
+      requestBody:
+        description: Project model
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EditProjectRequest"
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /heartbeats:
+    post:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Create heartbeat
+      requestBody:
+        description: Heartbeat data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateHeartbeatRequest"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateHeartbeatResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Find heartbeats
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Heartbeat"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /heartbeats/{id}:
+    get:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Fetch user check
+      parameters:
+        - name: id
+          in: path
+          description: ID of check to fetch
+          required: true
+          schema:
+            $ref: '#/components/schemas/UUID'
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Heartbeat"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags:
+        - private
+      security:
+        - bearerAuth: []
+      summary: Delete user check
+      parameters:
+        - name: id
+          in: path
+          description: ID of check to delete
+          required: true
+          schema:
+            $ref: '#/components/schemas/UUID'
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+      required:
+        - token
+    CreateProjectRequest:
+      type: object
+      properties:
+        title:
+          type: string
+      required:
+        - title
+    CreateProjectResponse:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+      required:
+        - id
+    Project:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          example: 2026-04-08T16:29:01Z
+        updatedAt:
+          type: string
+          format: date-time
+          example: 2026-04-08T16:29:01Z
+      required:
+        - id
+        - title
+        - createdAt
+        - updatedAt
+    EditProjectRequest:
+      type: object
+      properties:
+        title:
+          type: string
+      required:
+        - title
+    CreateHeartbeatRequest:
+      type: object
+      properties:
+        projectId:
+          $ref: '#/components/schemas/UUID'
+        title:
+          type: string
+        isPaused:
+          type: boolean
+        scheduleFormat:
+          $ref: '#/components/schemas/ScheduleKind'
+        scheduleValue:
+          type: string
+      required:
+        - projectId
+        - title
+        - isPaused
+        - scheduleFormat
+        - scheduleValue
+    CreateHeartbeatResponse:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+      required:
+        - id
+    Heartbeat:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/UUID'
+        projectId:
+          $ref: '#/components/schemas/UUID'
+        title:
+          type: string
+        isPaused:
+          type: boolean
+        scheduleFormat:
+          $ref: '#/components/schemas/ScheduleKind'
+        scheduleValue:
+          type: string
+      required:
+        - id
+        - projectId
+        - title
+        - isPaused
+        - scheduleFormat
+        - scheduleValue
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+    UUID:
+      type: string
+      minLength: 36
+      maxLength: 36
+      example: 65e1e953-3fa9-423d-a142-eaa83c67cb15
+      x-go-type: uuid.UUID
+      x-go-type-import:
+        path: github.com/google/uuid
+    ScheduleKind:
+      type: string
+      enum:
+        - cron
+        - interval
+
+security:
+  - bearerAuth: []

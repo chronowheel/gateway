@@ -1,0 +1,80 @@
+###
+POST localhost:1323/v1/login
+Content-Type: application/json
+
+{
+  "email": "admin@localhost",
+  "password": "admin"
+}
+
+###
+
+POST localhost:1323/v1/projects
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTc0NDUyOSwiaWF0IjoxNzc1NjU4MTI5LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.TMbQ0M_K3b-P3LJrSHZ6u3MQznxVWdv84m8jSMeK5CUb_SMVyXMlMI0mpJ-PNuwkSx-1SaoCH9jqWG6lrJsqCw
+Content-Type: application/json
+
+{
+  "title": "project-1"
+}
+
+###
+
+GET localhost:1323/v1/projects
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+###
+
+GET localhost:1323/v1/projects/e893aa6b-14b8-4033-a8a6-dfb8d3edcad5
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+###
+
+PATCH localhost:1323/v1/projects/e893aa6b-14b8-4033-a8a6-dfb8d3edcad5
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+{
+  "title": "project-1"
+}
+
+###
+
+DELETE localhost:1323/v1/projects/e893aa6b-14b8-4033-a8a6-dfb8d3edcad5
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+###
+
+POST localhost:1323/v1/heartbeats
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+{
+  "projectId": "8e28e9a7-4ecc-4766-b74b-fc2bd6275780",
+  "title": "test",
+  "isPaused": false,
+  "scheduleFormat": "interval",
+  "scheduleValue": "5s"
+}
+
+###
+
+GET localhost:1323/v1/heartbeats
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+###
+
+GET localhost:1323/v1/heartbeats/7c7d5277-3fbe-4502-bad4-ab9fc5de4a7b
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+###
+
+DELETE localhost:1323/v1/heartbeats/7c7d5277-3fbe-4502-bad4-ab9fc5de4a7b
+Authorization: Bearer eyJhbGciOiJFZERTQSIsImtpZCI6ImVkMjU1MTktdjEiLCJ0eXAiOiJKV1QifQ.eyJlbWFpbCI6ImFkbWluQGxvY2FsaG9zdCIsImV4cCI6MTc3NTY3MDQxNSwiaWF0IjoxNzc1NTg0MDE1LCJpc3MiOiJjbG9ja3dlcmstZGFlb21vbiIsInBlcm1zIjpbXSwic3ViIjoiNjQwN2Q1YWItYzZkYS00YWFlLTljMzQtZjJmZWE1ZWE2NzNiIn0.Seaov-uxTFwNYUlenDze2deQBA0gh8D7ZDk0TcClhtzBL4njn1YXWwNT4qkBx4lSREAJGmBystAS_-Dg9SyTCg
+Content-Type: application/json
+
+###
