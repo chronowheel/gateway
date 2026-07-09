@@ -4,11 +4,13 @@ import (
 	"context"
 	"database/sql"
 	_ "embed"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/nats-io/nats.go/jetstream"
 )
 
 var (
@@ -41,15 +43,22 @@ type (
 		ScheduleValue  string
 	}
 
+	PingPayload struct {
+		HeartbeatID uuid.UUID `json:"heartbeat_id"`
+		Timestamp   time.Time `json:"timestamp"`
+	}
+
 	Heartbeats interface {
 		CreateOne(ctx context.Context, m *HeartbeatModel) (*HeartbeatModel, error)
 		DeleteOne(ctx context.Context, id uuid.UUID) error
 		FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel, error)
 		FindMany(ctx context.Context) (models []HeartbeatModel, err error)
+		Push(ctx context.Context, id uuid.UUID) error
 	}
 
 	HeartbeatsImpl struct {
-		DB *sql.DB
+		DB        *sql.DB
+		JetStream jetstream.JetStream
 	}
 )
 
@@ -152,4 +161,25 @@ func (c *HeartbeatsImpl) FindMany(ctx context.Context) (models []HeartbeatModel,
 	}
 
 	return models, nil
+}
+
+func (c *HeartbeatsImpl) Push(ctx context.Context, id uuid.UUID) error {
+	payload := PingPayload{
+		HeartbeatID: id,
+		Timestamp:   time.Now(),
+	}
+
+	data, err := json.Marshal(payload)
+	if err != nil {
+		return fmt.Errorf("failed to marshal ping payload: %w", err)
+	}
+
+	subject := fmt.Sprintf("heartbeats.ping.%s", id.String())
+
+	_, err = c.JetStream.Publish(ctx, subject, data)
+	if err != nil {
+		return fmt.Errorf("failed to publish ping to JetStream: %w", err)
+	}
+
+	return nil
 }
