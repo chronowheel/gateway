@@ -7,8 +7,15 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/clockwerk-labs/daemon/internal/auth"
+	"github.com/chronowheel/gateway/internal/auth"
 	"golang.org/x/crypto/bcrypt"
+)
+
+var (
+	//go:embed sql/auth/login.sql
+	loginSQL string
+
+	ErrInvalidCredentials = errors.New("invalid credentials")
 )
 
 type (
@@ -18,16 +25,9 @@ type (
 	}
 )
 
-var (
-	//go:embed sql/auth/login.sql
-	loginSql string
-
-	ErrInvalidCredentials = errors.New("invalid credentials")
-)
-
 func (a *Auth) Login(ctx context.Context, email, password string) (string, error) {
 	var id, passwordHash string
-	if err := a.DB.QueryRowContext(ctx, loginSql, email).Scan(&id, &passwordHash); err != nil {
+	if err := a.DB.QueryRowContext(ctx, loginSQL, email).Scan(&id, &passwordHash); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return "", ErrInvalidCredentials
 		}

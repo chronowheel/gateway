@@ -11,14 +11,30 @@ import (
 	"github.com/google/uuid"
 )
 
+var (
+	//go:embed sql/heartbeats/create_one.sql
+	createOneHeartbeatSQL string
+
+	//go:embed sql/heartbeats/delete_one.sql
+	deleteOneHeartbeatSQL string
+
+	//go:embed sql/heartbeats/find_one.sql
+	findOneHeartbeatSQL string
+
+	//go:embed sql/heartbeats/find_many.sql
+	findManyHeartbeatsSQL string
+
+	ErrHeartbeatNotFound = errors.New("heartbeat not found")
+)
+
 type (
 	ScheduleKind string
 
 	HeartbeatModel struct {
-		Id             uuid.UUID
+		ID             uuid.UUID
 		CreatedAt      time.Time
 		UpdatedAt      time.Time
-		ProjectId      uuid.UUID
+		ProjectID      uuid.UUID
 		Title          string
 		IsPaused       bool
 		ScheduleFormat ScheduleKind
@@ -30,39 +46,23 @@ type (
 	}
 )
 
-var (
-	//go:embed sql/heartbeats/create_one.sql
-	createOneHeartbeatSql string
-
-	//go:embed sql/heartbeats/delete_one.sql
-	deleteOneHeartbeatSql string
-
-	//go:embed sql/heartbeats/find_one.sql
-	findOneHeartbeatSql string
-
-	//go:embed sql/heartbeats/find_many.sql
-	findManyHeartbeatsSql string
-
-	ErrHeartbeatNotFound = errors.New("heartbeat not found")
-)
-
 func (c *Heartbeats) CreateOne(ctx context.Context, m *HeartbeatModel) (*HeartbeatModel, error) {
-	m.Id = uuid.New()
+	m.ID = uuid.New()
 	m.CreatedAt = time.Now()
 	m.UpdatedAt = time.Now()
 
 	args := []interface{}{
-		m.Id.String(),
+		m.ID.String(),
 		m.CreatedAt,
 		m.UpdatedAt,
-		m.ProjectId,
+		m.ProjectID,
 		m.Title,
 		m.IsPaused,
 		m.ScheduleFormat,
 		m.ScheduleValue,
 	}
 
-	if _, err := c.DB.ExecContext(ctx, createOneHeartbeatSql, args...); err != nil {
+	if _, err := c.DB.ExecContext(ctx, createOneHeartbeatSQL, args...); err != nil {
 		return nil, fmt.Errorf("create heartbeat query error: %w", err)
 	}
 
@@ -70,7 +70,7 @@ func (c *Heartbeats) CreateOne(ctx context.Context, m *HeartbeatModel) (*Heartbe
 }
 
 func (c *Heartbeats) DeleteOne(ctx context.Context, id uuid.UUID) error {
-	res, err := c.DB.ExecContext(ctx, deleteOneHeartbeatSql, id)
+	res, err := c.DB.ExecContext(ctx, deleteOneHeartbeatSQL, id)
 	if err != nil {
 		return fmt.Errorf("delete heartbeat query error: %w", err)
 	}
@@ -88,15 +88,15 @@ func (c *Heartbeats) DeleteOne(ctx context.Context, id uuid.UUID) error {
 }
 
 func (c *Heartbeats) FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel, error) {
-	row := c.DB.QueryRowContext(ctx, findOneHeartbeatSql, id)
+	row := c.DB.QueryRowContext(ctx, findOneHeartbeatSQL, id)
 
 	var m HeartbeatModel
 
 	args := []interface{}{
-		&m.Id,
+		&m.ID,
 		&m.CreatedAt,
 		&m.UpdatedAt,
-		&m.ProjectId,
+		&m.ProjectID,
 		&m.Title,
 		&m.IsPaused,
 		&m.ScheduleFormat,
@@ -115,7 +115,7 @@ func (c *Heartbeats) FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel
 }
 
 func (c *Heartbeats) FindMany(ctx context.Context) (models []HeartbeatModel, err error) {
-	rows, err := c.DB.QueryContext(ctx, findManyHeartbeatsSql)
+	rows, err := c.DB.QueryContext(ctx, findManyHeartbeatsSQL)
 	if err != nil {
 		return nil, fmt.Errorf("find heartbeats query error: %w", err)
 	}
@@ -127,10 +127,10 @@ func (c *Heartbeats) FindMany(ctx context.Context) (models []HeartbeatModel, err
 		var m HeartbeatModel
 
 		args := []interface{}{
-			&m.Id,
+			&m.ID,
 			&m.CreatedAt,
 			&m.UpdatedAt,
-			&m.ProjectId,
+			&m.ProjectID,
 			&m.Title,
 			&m.IsPaused,
 			&m.ScheduleFormat,

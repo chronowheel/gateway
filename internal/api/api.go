@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/clockwerk-labs/daemon/internal/service"
+	"github.com/chronowheel/gateway/internal/service"
 )
 
 type StrictServer struct {
@@ -14,7 +14,10 @@ type StrictServer struct {
 	HeartbeatsSvc *service.Heartbeats
 }
 
-func (s *StrictServer) PostLogin(ctx context.Context, request PostLoginRequestObject) (PostLoginResponseObject, error) {
+func (s *StrictServer) PostLogin(
+	ctx context.Context,
+	request PostLoginRequestObject,
+) (PostLoginResponseObject, error) {
 	token, err := s.AuthSvc.Login(ctx, request.Body.Email, request.Body.Password)
 	if err != nil {
 		if errors.Is(err, service.ErrInvalidCredentials) {
@@ -33,7 +36,10 @@ func (s *StrictServer) PostLogin(ctx context.Context, request PostLoginRequestOb
 	}, nil
 }
 
-func (s *StrictServer) PostProjects(ctx context.Context, request PostProjectsRequestObject) (PostProjectsResponseObject, error) {
+func (s *StrictServer) PostProjects(
+	ctx context.Context,
+	request PostProjectsRequestObject,
+) (PostProjectsResponseObject, error) {
 	model := service.ProjectModel{
 		Title: request.Body.Title,
 	}
@@ -45,33 +51,39 @@ func (s *StrictServer) PostProjects(ctx context.Context, request PostProjectsReq
 	}
 
 	return PostProjects200JSONResponse{
-		Id: model.Id,
+		ID: model.ID,
 	}, nil
 }
 
-func (s *StrictServer) GetProjectsId(ctx context.Context, request GetProjectsIdRequestObject) (GetProjectsIdResponseObject, error) {
-	result, err := s.ProjectSvc.FindOne(ctx, request.Id)
+func (s *StrictServer) GetProjectsID(
+	ctx context.Context,
+	request GetProjectsIDRequestObject,
+) (GetProjectsIDResponseObject, error) {
+	result, err := s.ProjectSvc.FindOne(ctx, request.ID)
 	if err != nil {
 		if errors.Is(err, service.ErrProjectNotFound) {
-			return GetProjectsId404JSONResponse{
-				Message: fmt.Sprintf("Project %s not found", request.Id.String()),
+			return GetProjectsID404JSONResponse{
+				Message: fmt.Sprintf("Project %s not found", request.ID.String()),
 			}, nil
 		}
 
-		return GetProjectsId500JSONResponse{
+		return GetProjectsID500JSONResponse{
 			Message: fmt.Sprintf("Unexpected error: %s", err),
 		}, nil
 	}
 
-	return GetProjectsId200JSONResponse{
-		Id:        result.Id,
+	return GetProjectsID200JSONResponse{
+		ID:        result.ID,
 		Title:     result.Title,
 		CreatedAt: result.CreatedAt,
 		UpdatedAt: result.UpdatedAt,
 	}, nil
 }
 
-func (s *StrictServer) GetProjects(ctx context.Context, _ GetProjectsRequestObject) (GetProjectsResponseObject, error) {
+func (s *StrictServer) GetProjects(
+	ctx context.Context,
+	_ GetProjectsRequestObject,
+) (GetProjectsResponseObject, error) {
 	result, err := s.ProjectSvc.FindMany(ctx)
 	if err != nil {
 		return GetProjects500JSONResponse{
@@ -82,7 +94,7 @@ func (s *StrictServer) GetProjects(ctx context.Context, _ GetProjectsRequestObje
 	items := make([]Project, 0, len(result))
 	for _, item := range result {
 		items = append(items, Project{
-			Id:        item.Id,
+			ID:        item.ID,
 			Title:     item.Title,
 			CreatedAt: item.CreatedAt,
 			UpdatedAt: item.UpdatedAt,
@@ -92,46 +104,55 @@ func (s *StrictServer) GetProjects(ctx context.Context, _ GetProjectsRequestObje
 	return GetProjects200JSONResponse(items), nil
 }
 
-func (s *StrictServer) DeleteProjectsId(ctx context.Context, request DeleteProjectsIdRequestObject) (DeleteProjectsIdResponseObject, error) {
-	if err := s.ProjectSvc.DeleteOne(ctx, request.Id); err != nil {
+func (s *StrictServer) DeleteProjectsID(
+	ctx context.Context,
+	request DeleteProjectsIDRequestObject,
+) (DeleteProjectsIDResponseObject, error) {
+	if err := s.ProjectSvc.DeleteOne(ctx, request.ID); err != nil {
 		if errors.Is(err, service.ErrProjectNotFound) {
-			return DeleteProjectsId404JSONResponse{
-				Message: fmt.Sprintf("Project %s not found", request.Id.String()),
+			return DeleteProjectsID404JSONResponse{
+				Message: fmt.Sprintf("Project %s not found", request.ID.String()),
 			}, nil
 		}
 
-		return DeleteProjectsId500JSONResponse{
+		return DeleteProjectsID500JSONResponse{
 			Message: fmt.Sprintf("Unexpected error: %s", err),
 		}, nil
 	}
 
-	return DeleteProjectsId200Response{}, nil
+	return DeleteProjectsID200Response{}, nil
 }
 
-func (s *StrictServer) PatchProjectsId(ctx context.Context, request PatchProjectsIdRequestObject) (PatchProjectsIdResponseObject, error) {
+func (s *StrictServer) PatchProjectsID(
+	ctx context.Context,
+	request PatchProjectsIDRequestObject,
+) (PatchProjectsIDResponseObject, error) {
 	model := service.ProjectModel{
-		Id:    request.Id,
+		ID:    request.ID,
 		Title: request.Body.Title,
 	}
 
 	if err := s.ProjectSvc.UpdateOne(ctx, model); err != nil {
 		if errors.Is(err, service.ErrProjectNotFound) {
-			return PatchProjectsId404JSONResponse{
-				Message: fmt.Sprintf("Project %s not found", request.Id.String()),
+			return PatchProjectsID404JSONResponse{
+				Message: fmt.Sprintf("Project %s not found", request.ID.String()),
 			}, nil
 		}
 
-		return PatchProjectsId500JSONResponse{
+		return PatchProjectsID500JSONResponse{
 			Message: fmt.Sprintf("Unexpected error: %s", err),
 		}, nil
 	}
 
-	return PatchProjectsId200Response{}, nil
+	return PatchProjectsID200Response{}, nil
 }
 
-func (s *StrictServer) PostHeartbeats(ctx context.Context, request PostHeartbeatsRequestObject) (PostHeartbeatsResponseObject, error) {
+func (s *StrictServer) PostHeartbeats(
+	ctx context.Context,
+	request PostHeartbeatsRequestObject,
+) (PostHeartbeatsResponseObject, error) {
 	result, err := s.HeartbeatsSvc.CreateOne(ctx, &service.HeartbeatModel{
-		ProjectId:      request.Body.ProjectId,
+		ProjectID:      request.Body.ProjectID,
 		Title:          request.Body.Title,
 		IsPaused:       false,
 		ScheduleFormat: service.ScheduleKind(request.Body.ScheduleFormat),
@@ -144,11 +165,14 @@ func (s *StrictServer) PostHeartbeats(ctx context.Context, request PostHeartbeat
 	}
 
 	return PostHeartbeats200JSONResponse{
-		Id: result.Id,
+		ID: result.ID,
 	}, nil
 }
 
-func (s *StrictServer) GetHeartbeats(ctx context.Context, _ GetHeartbeatsRequestObject) (GetHeartbeatsResponseObject, error) {
+func (s *StrictServer) GetHeartbeats(
+	ctx context.Context,
+	_ GetHeartbeatsRequestObject,
+) (GetHeartbeatsResponseObject, error) {
 	result, err := s.HeartbeatsSvc.FindMany(ctx)
 	if err != nil {
 		return GetHeartbeats500JSONResponse{
@@ -159,8 +183,8 @@ func (s *StrictServer) GetHeartbeats(ctx context.Context, _ GetHeartbeatsRequest
 	items := make([]Heartbeat, 0, len(result))
 	for _, item := range result {
 		items = append(items, Heartbeat{
-			Id:             item.Id,
-			ProjectId:      item.ProjectId,
+			ID:             item.ID,
+			ProjectID:      item.ProjectID,
 			Title:          item.Title,
 			IsPaused:       item.IsPaused,
 			ScheduleFormat: ScheduleKind(item.ScheduleFormat),
@@ -171,23 +195,26 @@ func (s *StrictServer) GetHeartbeats(ctx context.Context, _ GetHeartbeatsRequest
 	return GetHeartbeats200JSONResponse(items), nil
 }
 
-func (s *StrictServer) GetHeartbeatsId(ctx context.Context, request GetHeartbeatsIdRequestObject) (GetHeartbeatsIdResponseObject, error) {
-	result, err := s.HeartbeatsSvc.FindOne(ctx, request.Id)
+func (s *StrictServer) GetHeartbeatsID(
+	ctx context.Context,
+	request GetHeartbeatsIDRequestObject,
+) (GetHeartbeatsIDResponseObject, error) {
+	result, err := s.HeartbeatsSvc.FindOne(ctx, request.ID)
 	if err != nil {
 		if errors.Is(err, service.ErrHeartbeatNotFound) {
-			return GetHeartbeatsId404JSONResponse{
-				Message: fmt.Sprintf("Heartbeat %s not found", request.Id.String()),
+			return GetHeartbeatsID404JSONResponse{
+				Message: fmt.Sprintf("Heartbeat %s not found", request.ID.String()),
 			}, nil
 		}
 
-		return GetHeartbeatsId500JSONResponse{
+		return GetHeartbeatsID500JSONResponse{
 			Message: fmt.Sprintf("Unexpected error: %s", err),
 		}, nil
 	}
 
-	return GetHeartbeatsId200JSONResponse{
-		Id:             result.Id,
-		ProjectId:      result.ProjectId,
+	return GetHeartbeatsID200JSONResponse{
+		ID:             result.ID,
+		ProjectID:      result.ProjectID,
 		Title:          result.Title,
 		IsPaused:       result.IsPaused,
 		ScheduleFormat: ScheduleKind(result.ScheduleFormat),
@@ -195,18 +222,21 @@ func (s *StrictServer) GetHeartbeatsId(ctx context.Context, request GetHeartbeat
 	}, nil
 }
 
-func (s *StrictServer) DeleteHeartbeatsId(ctx context.Context, request DeleteHeartbeatsIdRequestObject) (DeleteHeartbeatsIdResponseObject, error) {
-	if err := s.HeartbeatsSvc.DeleteOne(ctx, request.Id); err != nil {
+func (s *StrictServer) DeleteHeartbeatsID(
+	ctx context.Context,
+	request DeleteHeartbeatsIDRequestObject,
+) (DeleteHeartbeatsIDResponseObject, error) {
+	if err := s.HeartbeatsSvc.DeleteOne(ctx, request.ID); err != nil {
 		if errors.Is(err, service.ErrHeartbeatNotFound) {
-			return DeleteHeartbeatsId404JSONResponse{
-				Message: fmt.Sprintf("Heartbeat %s not found", request.Id.String()),
+			return DeleteHeartbeatsID404JSONResponse{
+				Message: fmt.Sprintf("Heartbeat %s not found", request.ID.String()),
 			}, nil
 		}
 
-		return DeleteHeartbeatsId500JSONResponse{
+		return DeleteHeartbeatsID500JSONResponse{
 			Message: fmt.Sprintf("Unexpected error: %s", err),
 		}, nil
 	}
 
-	return DeleteHeartbeatsId200Response{}, nil
+	return DeleteHeartbeatsID200Response{}, nil
 }

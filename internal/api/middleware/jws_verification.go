@@ -6,10 +6,10 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/clockwerk-labs/daemon/internal/api"
-	"github.com/clockwerk-labs/daemon/internal/auth"
+	"github.com/chronowheel/gateway/internal/api"
+	"github.com/chronowheel/gateway/internal/auth"
 	"github.com/getkin/kin-openapi/openapi3filter"
-	"github.com/oapi-codegen/nethttp-middleware"
+	nethttpmiddleware "github.com/oapi-codegen/nethttp-middleware"
 )
 
 func JWSVerification(v auth.JWSValidator, logger *slog.Logger) (func(http.Handler) http.Handler, error) {

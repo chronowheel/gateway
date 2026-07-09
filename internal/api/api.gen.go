@@ -49,7 +49,7 @@ func (e ScheduleKind) Valid() bool {
 // CreateHeartbeatRequest defines model for CreateHeartbeatRequest.
 type CreateHeartbeatRequest struct {
 	IsPaused       bool         `json:"isPaused"`
-	ProjectId      UUID         `json:"projectId"`
+	ProjectID      UUID         `json:"projectId"`
 	ScheduleFormat ScheduleKind `json:"scheduleFormat"`
 	ScheduleValue  string       `json:"scheduleValue"`
 	Title          string       `json:"title"`
@@ -57,7 +57,7 @@ type CreateHeartbeatRequest struct {
 
 // CreateHeartbeatResponse defines model for CreateHeartbeatResponse.
 type CreateHeartbeatResponse struct {
-	Id UUID `json:"id"`
+	ID UUID `json:"id"`
 }
 
 // CreateProjectRequest defines model for CreateProjectRequest.
@@ -67,7 +67,7 @@ type CreateProjectRequest struct {
 
 // CreateProjectResponse defines model for CreateProjectResponse.
 type CreateProjectResponse struct {
-	Id UUID `json:"id"`
+	ID UUID `json:"id"`
 }
 
 // EditProjectRequest defines model for EditProjectRequest.
@@ -82,9 +82,9 @@ type ErrorResponse struct {
 
 // Heartbeat defines model for Heartbeat.
 type Heartbeat struct {
-	Id             UUID         `json:"id"`
+	ID             UUID         `json:"id"`
 	IsPaused       bool         `json:"isPaused"`
-	ProjectId      UUID         `json:"projectId"`
+	ProjectID      UUID         `json:"projectId"`
 	ScheduleFormat ScheduleKind `json:"scheduleFormat"`
 	ScheduleValue  string       `json:"scheduleValue"`
 	Title          string       `json:"title"`
@@ -104,7 +104,7 @@ type LoginResponse struct {
 // Project defines model for Project.
 type Project struct {
 	CreatedAt time.Time `json:"createdAt"`
-	Id        UUID      `json:"id"`
+	ID        UUID      `json:"id"`
 	Title     string    `json:"title"`
 	UpdatedAt time.Time `json:"updatedAt"`
 }
@@ -127,8 +127,8 @@ type PostLoginJSONRequestBody = LoginRequest
 // PostProjectsJSONRequestBody defines body for PostProjects for application/json ContentType.
 type PostProjectsJSONRequestBody = CreateProjectRequest
 
-// PatchProjectsIdJSONRequestBody defines body for PatchProjectsId for application/json ContentType.
-type PatchProjectsIdJSONRequestBody = EditProjectRequest
+// PatchProjectsIDJSONRequestBody defines body for PatchProjectsID for application/json ContentType.
+type PatchProjectsIDJSONRequestBody = EditProjectRequest
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -140,10 +140,10 @@ type ServerInterface interface {
 	PostHeartbeats(w http.ResponseWriter, r *http.Request)
 	// Delete user check
 	// (DELETE /heartbeats/{id})
-	DeleteHeartbeatsId(w http.ResponseWriter, r *http.Request, id UUID)
+	DeleteHeartbeatsID(w http.ResponseWriter, r *http.Request, id UUID)
 	// Fetch user check
 	// (GET /heartbeats/{id})
-	GetHeartbeatsId(w http.ResponseWriter, r *http.Request, id UUID)
+	GetHeartbeatsID(w http.ResponseWriter, r *http.Request, id UUID)
 	// Authenticate user
 	// (POST /login)
 	PostLogin(w http.ResponseWriter, r *http.Request)
@@ -155,13 +155,13 @@ type ServerInterface interface {
 	PostProjects(w http.ResponseWriter, r *http.Request)
 	// Delete user project
 	// (DELETE /projects/{id})
-	DeleteProjectsId(w http.ResponseWriter, r *http.Request, id UUID)
+	DeleteProjectsID(w http.ResponseWriter, r *http.Request, id UUID)
 	// Fetch user project
 	// (GET /projects/{id})
-	GetProjectsId(w http.ResponseWriter, r *http.Request, id UUID)
+	GetProjectsID(w http.ResponseWriter, r *http.Request, id UUID)
 	// Edit user project
 	// (PATCH /projects/{id})
-	PatchProjectsId(w http.ResponseWriter, r *http.Request, id UUID)
+	PatchProjectsID(w http.ResponseWriter, r *http.Request, id UUID)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -213,8 +213,8 @@ func (siw *ServerInterfaceWrapper) PostHeartbeats(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
-// DeleteHeartbeatsId operation middleware
-func (siw *ServerInterfaceWrapper) DeleteHeartbeatsId(w http.ResponseWriter, r *http.Request) {
+// DeleteHeartbeatsID operation middleware
+func (siw *ServerInterfaceWrapper) DeleteHeartbeatsID(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
@@ -234,7 +234,7 @@ func (siw *ServerInterfaceWrapper) DeleteHeartbeatsId(w http.ResponseWriter, r *
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.DeleteHeartbeatsId(w, r, id)
+		siw.Handler.DeleteHeartbeatsID(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -244,8 +244,8 @@ func (siw *ServerInterfaceWrapper) DeleteHeartbeatsId(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
-// GetHeartbeatsId operation middleware
-func (siw *ServerInterfaceWrapper) GetHeartbeatsId(w http.ResponseWriter, r *http.Request) {
+// GetHeartbeatsID operation middleware
+func (siw *ServerInterfaceWrapper) GetHeartbeatsID(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
@@ -265,7 +265,7 @@ func (siw *ServerInterfaceWrapper) GetHeartbeatsId(w http.ResponseWriter, r *htt
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetHeartbeatsId(w, r, id)
+		siw.Handler.GetHeartbeatsID(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -329,8 +329,8 @@ func (siw *ServerInterfaceWrapper) PostProjects(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
-// DeleteProjectsId operation middleware
-func (siw *ServerInterfaceWrapper) DeleteProjectsId(w http.ResponseWriter, r *http.Request) {
+// DeleteProjectsID operation middleware
+func (siw *ServerInterfaceWrapper) DeleteProjectsID(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
@@ -350,7 +350,7 @@ func (siw *ServerInterfaceWrapper) DeleteProjectsId(w http.ResponseWriter, r *ht
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.DeleteProjectsId(w, r, id)
+		siw.Handler.DeleteProjectsID(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -360,8 +360,8 @@ func (siw *ServerInterfaceWrapper) DeleteProjectsId(w http.ResponseWriter, r *ht
 	handler.ServeHTTP(w, r)
 }
 
-// GetProjectsId operation middleware
-func (siw *ServerInterfaceWrapper) GetProjectsId(w http.ResponseWriter, r *http.Request) {
+// GetProjectsID operation middleware
+func (siw *ServerInterfaceWrapper) GetProjectsID(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
@@ -381,7 +381,7 @@ func (siw *ServerInterfaceWrapper) GetProjectsId(w http.ResponseWriter, r *http.
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetProjectsId(w, r, id)
+		siw.Handler.GetProjectsID(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -391,8 +391,8 @@ func (siw *ServerInterfaceWrapper) GetProjectsId(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
-// PatchProjectsId operation middleware
-func (siw *ServerInterfaceWrapper) PatchProjectsId(w http.ResponseWriter, r *http.Request) {
+// PatchProjectsID operation middleware
+func (siw *ServerInterfaceWrapper) PatchProjectsID(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
@@ -412,7 +412,7 @@ func (siw *ServerInterfaceWrapper) PatchProjectsId(w http.ResponseWriter, r *htt
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.PatchProjectsId(w, r, id)
+		siw.Handler.PatchProjectsID(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -544,14 +544,14 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/heartbeats", wrapper.GetHeartbeats)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/heartbeats", wrapper.PostHeartbeats)
-	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/heartbeats/{id}", wrapper.DeleteHeartbeatsId)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/heartbeats/{id}", wrapper.GetHeartbeatsId)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/heartbeats/{id}", wrapper.DeleteHeartbeatsID)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/heartbeats/{id}", wrapper.GetHeartbeatsID)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/login", wrapper.PostLogin)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/projects", wrapper.GetProjects)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/projects", wrapper.PostProjects)
-	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/projects/{id}", wrapper.DeleteProjectsId)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/projects/{id}", wrapper.GetProjectsId)
-	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/projects/{id}", wrapper.PatchProjectsId)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/projects/{id}", wrapper.DeleteProjectsID)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/projects/{id}", wrapper.GetProjectsID)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/projects/{id}", wrapper.PatchProjectsID)
 
 	return m
 }
@@ -655,25 +655,25 @@ func (response PostHeartbeats500JSONResponse) VisitPostHeartbeatsResponse(w http
 	return err
 }
 
-type DeleteHeartbeatsIdRequestObject struct {
-	Id UUID `json:"id"`
+type DeleteHeartbeatsIDRequestObject struct {
+	ID UUID `json:"id"`
 }
 
-type DeleteHeartbeatsIdResponseObject interface {
-	VisitDeleteHeartbeatsIdResponse(w http.ResponseWriter) error
+type DeleteHeartbeatsIDResponseObject interface {
+	VisitDeleteHeartbeatsIDResponse(w http.ResponseWriter) error
 }
 
-type DeleteHeartbeatsId200Response struct {
+type DeleteHeartbeatsID200Response struct {
 }
 
-func (response DeleteHeartbeatsId200Response) VisitDeleteHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response DeleteHeartbeatsID200Response) VisitDeleteHeartbeatsIDResponse(w http.ResponseWriter) error {
 	w.WriteHeader(200)
 	return nil
 }
 
-type DeleteHeartbeatsId401JSONResponse ErrorResponse
+type DeleteHeartbeatsID401JSONResponse ErrorResponse
 
-func (response DeleteHeartbeatsId401JSONResponse) VisitDeleteHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response DeleteHeartbeatsID401JSONResponse) VisitDeleteHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -685,9 +685,9 @@ func (response DeleteHeartbeatsId401JSONResponse) VisitDeleteHeartbeatsIdRespons
 	return err
 }
 
-type DeleteHeartbeatsId404JSONResponse ErrorResponse
+type DeleteHeartbeatsID404JSONResponse ErrorResponse
 
-func (response DeleteHeartbeatsId404JSONResponse) VisitDeleteHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response DeleteHeartbeatsID404JSONResponse) VisitDeleteHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -699,9 +699,9 @@ func (response DeleteHeartbeatsId404JSONResponse) VisitDeleteHeartbeatsIdRespons
 	return err
 }
 
-type DeleteHeartbeatsId500JSONResponse ErrorResponse
+type DeleteHeartbeatsID500JSONResponse ErrorResponse
 
-func (response DeleteHeartbeatsId500JSONResponse) VisitDeleteHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response DeleteHeartbeatsID500JSONResponse) VisitDeleteHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -713,17 +713,17 @@ func (response DeleteHeartbeatsId500JSONResponse) VisitDeleteHeartbeatsIdRespons
 	return err
 }
 
-type GetHeartbeatsIdRequestObject struct {
-	Id UUID `json:"id"`
+type GetHeartbeatsIDRequestObject struct {
+	ID UUID `json:"id"`
 }
 
-type GetHeartbeatsIdResponseObject interface {
-	VisitGetHeartbeatsIdResponse(w http.ResponseWriter) error
+type GetHeartbeatsIDResponseObject interface {
+	VisitGetHeartbeatsIDResponse(w http.ResponseWriter) error
 }
 
-type GetHeartbeatsId200JSONResponse Heartbeat
+type GetHeartbeatsID200JSONResponse Heartbeat
 
-func (response GetHeartbeatsId200JSONResponse) VisitGetHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response GetHeartbeatsID200JSONResponse) VisitGetHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -735,9 +735,9 @@ func (response GetHeartbeatsId200JSONResponse) VisitGetHeartbeatsIdResponse(w ht
 	return err
 }
 
-type GetHeartbeatsId401JSONResponse ErrorResponse
+type GetHeartbeatsID401JSONResponse ErrorResponse
 
-func (response GetHeartbeatsId401JSONResponse) VisitGetHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response GetHeartbeatsID401JSONResponse) VisitGetHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -749,9 +749,9 @@ func (response GetHeartbeatsId401JSONResponse) VisitGetHeartbeatsIdResponse(w ht
 	return err
 }
 
-type GetHeartbeatsId404JSONResponse ErrorResponse
+type GetHeartbeatsID404JSONResponse ErrorResponse
 
-func (response GetHeartbeatsId404JSONResponse) VisitGetHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response GetHeartbeatsID404JSONResponse) VisitGetHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -763,9 +763,9 @@ func (response GetHeartbeatsId404JSONResponse) VisitGetHeartbeatsIdResponse(w ht
 	return err
 }
 
-type GetHeartbeatsId500JSONResponse ErrorResponse
+type GetHeartbeatsID500JSONResponse ErrorResponse
 
-func (response GetHeartbeatsId500JSONResponse) VisitGetHeartbeatsIdResponse(w http.ResponseWriter) error {
+func (response GetHeartbeatsID500JSONResponse) VisitGetHeartbeatsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -926,25 +926,25 @@ func (response PostProjects500JSONResponse) VisitPostProjectsResponse(w http.Res
 	return err
 }
 
-type DeleteProjectsIdRequestObject struct {
-	Id UUID `json:"id"`
+type DeleteProjectsIDRequestObject struct {
+	ID UUID `json:"id"`
 }
 
-type DeleteProjectsIdResponseObject interface {
-	VisitDeleteProjectsIdResponse(w http.ResponseWriter) error
+type DeleteProjectsIDResponseObject interface {
+	VisitDeleteProjectsIDResponse(w http.ResponseWriter) error
 }
 
-type DeleteProjectsId200Response struct {
+type DeleteProjectsID200Response struct {
 }
 
-func (response DeleteProjectsId200Response) VisitDeleteProjectsIdResponse(w http.ResponseWriter) error {
+func (response DeleteProjectsID200Response) VisitDeleteProjectsIDResponse(w http.ResponseWriter) error {
 	w.WriteHeader(200)
 	return nil
 }
 
-type DeleteProjectsId401JSONResponse ErrorResponse
+type DeleteProjectsID401JSONResponse ErrorResponse
 
-func (response DeleteProjectsId401JSONResponse) VisitDeleteProjectsIdResponse(w http.ResponseWriter) error {
+func (response DeleteProjectsID401JSONResponse) VisitDeleteProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -956,9 +956,9 @@ func (response DeleteProjectsId401JSONResponse) VisitDeleteProjectsIdResponse(w 
 	return err
 }
 
-type DeleteProjectsId404JSONResponse ErrorResponse
+type DeleteProjectsID404JSONResponse ErrorResponse
 
-func (response DeleteProjectsId404JSONResponse) VisitDeleteProjectsIdResponse(w http.ResponseWriter) error {
+func (response DeleteProjectsID404JSONResponse) VisitDeleteProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -970,9 +970,9 @@ func (response DeleteProjectsId404JSONResponse) VisitDeleteProjectsIdResponse(w 
 	return err
 }
 
-type DeleteProjectsId500JSONResponse ErrorResponse
+type DeleteProjectsID500JSONResponse ErrorResponse
 
-func (response DeleteProjectsId500JSONResponse) VisitDeleteProjectsIdResponse(w http.ResponseWriter) error {
+func (response DeleteProjectsID500JSONResponse) VisitDeleteProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -984,17 +984,17 @@ func (response DeleteProjectsId500JSONResponse) VisitDeleteProjectsIdResponse(w 
 	return err
 }
 
-type GetProjectsIdRequestObject struct {
-	Id UUID `json:"id"`
+type GetProjectsIDRequestObject struct {
+	ID UUID `json:"id"`
 }
 
-type GetProjectsIdResponseObject interface {
-	VisitGetProjectsIdResponse(w http.ResponseWriter) error
+type GetProjectsIDResponseObject interface {
+	VisitGetProjectsIDResponse(w http.ResponseWriter) error
 }
 
-type GetProjectsId200JSONResponse Project
+type GetProjectsID200JSONResponse Project
 
-func (response GetProjectsId200JSONResponse) VisitGetProjectsIdResponse(w http.ResponseWriter) error {
+func (response GetProjectsID200JSONResponse) VisitGetProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1006,9 +1006,9 @@ func (response GetProjectsId200JSONResponse) VisitGetProjectsIdResponse(w http.R
 	return err
 }
 
-type GetProjectsId401JSONResponse ErrorResponse
+type GetProjectsID401JSONResponse ErrorResponse
 
-func (response GetProjectsId401JSONResponse) VisitGetProjectsIdResponse(w http.ResponseWriter) error {
+func (response GetProjectsID401JSONResponse) VisitGetProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1020,9 +1020,9 @@ func (response GetProjectsId401JSONResponse) VisitGetProjectsIdResponse(w http.R
 	return err
 }
 
-type GetProjectsId404JSONResponse ErrorResponse
+type GetProjectsID404JSONResponse ErrorResponse
 
-func (response GetProjectsId404JSONResponse) VisitGetProjectsIdResponse(w http.ResponseWriter) error {
+func (response GetProjectsID404JSONResponse) VisitGetProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1034,9 +1034,9 @@ func (response GetProjectsId404JSONResponse) VisitGetProjectsIdResponse(w http.R
 	return err
 }
 
-type GetProjectsId500JSONResponse ErrorResponse
+type GetProjectsID500JSONResponse ErrorResponse
 
-func (response GetProjectsId500JSONResponse) VisitGetProjectsIdResponse(w http.ResponseWriter) error {
+func (response GetProjectsID500JSONResponse) VisitGetProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1048,26 +1048,26 @@ func (response GetProjectsId500JSONResponse) VisitGetProjectsIdResponse(w http.R
 	return err
 }
 
-type PatchProjectsIdRequestObject struct {
-	Id   UUID `json:"id"`
-	Body *PatchProjectsIdJSONRequestBody
+type PatchProjectsIDRequestObject struct {
+	ID   UUID `json:"id"`
+	Body *PatchProjectsIDJSONRequestBody
 }
 
-type PatchProjectsIdResponseObject interface {
-	VisitPatchProjectsIdResponse(w http.ResponseWriter) error
+type PatchProjectsIDResponseObject interface {
+	VisitPatchProjectsIDResponse(w http.ResponseWriter) error
 }
 
-type PatchProjectsId200Response struct {
+type PatchProjectsID200Response struct {
 }
 
-func (response PatchProjectsId200Response) VisitPatchProjectsIdResponse(w http.ResponseWriter) error {
+func (response PatchProjectsID200Response) VisitPatchProjectsIDResponse(w http.ResponseWriter) error {
 	w.WriteHeader(200)
 	return nil
 }
 
-type PatchProjectsId401JSONResponse ErrorResponse
+type PatchProjectsID401JSONResponse ErrorResponse
 
-func (response PatchProjectsId401JSONResponse) VisitPatchProjectsIdResponse(w http.ResponseWriter) error {
+func (response PatchProjectsID401JSONResponse) VisitPatchProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1079,9 +1079,9 @@ func (response PatchProjectsId401JSONResponse) VisitPatchProjectsIdResponse(w ht
 	return err
 }
 
-type PatchProjectsId404JSONResponse ErrorResponse
+type PatchProjectsID404JSONResponse ErrorResponse
 
-func (response PatchProjectsId404JSONResponse) VisitPatchProjectsIdResponse(w http.ResponseWriter) error {
+func (response PatchProjectsID404JSONResponse) VisitPatchProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1093,9 +1093,9 @@ func (response PatchProjectsId404JSONResponse) VisitPatchProjectsIdResponse(w ht
 	return err
 }
 
-type PatchProjectsId500JSONResponse ErrorResponse
+type PatchProjectsID500JSONResponse ErrorResponse
 
-func (response PatchProjectsId500JSONResponse) VisitPatchProjectsIdResponse(w http.ResponseWriter) error {
+func (response PatchProjectsID500JSONResponse) VisitPatchProjectsIDResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1117,10 +1117,10 @@ type StrictServerInterface interface {
 	PostHeartbeats(ctx context.Context, request PostHeartbeatsRequestObject) (PostHeartbeatsResponseObject, error)
 	// Delete user check
 	// (DELETE /heartbeats/{id})
-	DeleteHeartbeatsId(ctx context.Context, request DeleteHeartbeatsIdRequestObject) (DeleteHeartbeatsIdResponseObject, error)
+	DeleteHeartbeatsID(ctx context.Context, request DeleteHeartbeatsIDRequestObject) (DeleteHeartbeatsIDResponseObject, error)
 	// Fetch user check
 	// (GET /heartbeats/{id})
-	GetHeartbeatsId(ctx context.Context, request GetHeartbeatsIdRequestObject) (GetHeartbeatsIdResponseObject, error)
+	GetHeartbeatsID(ctx context.Context, request GetHeartbeatsIDRequestObject) (GetHeartbeatsIDResponseObject, error)
 	// Authenticate user
 	// (POST /login)
 	PostLogin(ctx context.Context, request PostLoginRequestObject) (PostLoginResponseObject, error)
@@ -1132,13 +1132,13 @@ type StrictServerInterface interface {
 	PostProjects(ctx context.Context, request PostProjectsRequestObject) (PostProjectsResponseObject, error)
 	// Delete user project
 	// (DELETE /projects/{id})
-	DeleteProjectsId(ctx context.Context, request DeleteProjectsIdRequestObject) (DeleteProjectsIdResponseObject, error)
+	DeleteProjectsID(ctx context.Context, request DeleteProjectsIDRequestObject) (DeleteProjectsIDResponseObject, error)
 	// Fetch user project
 	// (GET /projects/{id})
-	GetProjectsId(ctx context.Context, request GetProjectsIdRequestObject) (GetProjectsIdResponseObject, error)
+	GetProjectsID(ctx context.Context, request GetProjectsIDRequestObject) (GetProjectsIDResponseObject, error)
 	// Edit user project
 	// (PATCH /projects/{id})
-	PatchProjectsId(ctx context.Context, request PatchProjectsIdRequestObject) (PatchProjectsIdResponseObject, error)
+	PatchProjectsID(ctx context.Context, request PatchProjectsIDRequestObject) (PatchProjectsIDResponseObject, error)
 }
 
 type StrictHandlerFunc = strictnethttp.StrictHTTPHandlerFunc
@@ -1225,25 +1225,25 @@ func (sh *strictHandler) PostHeartbeats(w http.ResponseWriter, r *http.Request) 
 	}
 }
 
-// DeleteHeartbeatsId operation middleware
-func (sh *strictHandler) DeleteHeartbeatsId(w http.ResponseWriter, r *http.Request, id UUID) {
-	var request DeleteHeartbeatsIdRequestObject
+// DeleteHeartbeatsID operation middleware
+func (sh *strictHandler) DeleteHeartbeatsID(w http.ResponseWriter, r *http.Request, id UUID) {
+	var request DeleteHeartbeatsIDRequestObject
 
-	request.Id = id
+	request.ID = id
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.DeleteHeartbeatsId(ctx, request.(DeleteHeartbeatsIdRequestObject))
+		return sh.ssi.DeleteHeartbeatsID(ctx, request.(DeleteHeartbeatsIDRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "DeleteHeartbeatsId")
+		handler = middleware(handler, "DeleteHeartbeatsID")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(DeleteHeartbeatsIdResponseObject); ok {
-		if err := validResponse.VisitDeleteHeartbeatsIdResponse(w); err != nil {
+	} else if validResponse, ok := response.(DeleteHeartbeatsIDResponseObject); ok {
+		if err := validResponse.VisitDeleteHeartbeatsIDResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1251,25 +1251,25 @@ func (sh *strictHandler) DeleteHeartbeatsId(w http.ResponseWriter, r *http.Reque
 	}
 }
 
-// GetHeartbeatsId operation middleware
-func (sh *strictHandler) GetHeartbeatsId(w http.ResponseWriter, r *http.Request, id UUID) {
-	var request GetHeartbeatsIdRequestObject
+// GetHeartbeatsID operation middleware
+func (sh *strictHandler) GetHeartbeatsID(w http.ResponseWriter, r *http.Request, id UUID) {
+	var request GetHeartbeatsIDRequestObject
 
-	request.Id = id
+	request.ID = id
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.GetHeartbeatsId(ctx, request.(GetHeartbeatsIdRequestObject))
+		return sh.ssi.GetHeartbeatsID(ctx, request.(GetHeartbeatsIDRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetHeartbeatsId")
+		handler = middleware(handler, "GetHeartbeatsID")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetHeartbeatsIdResponseObject); ok {
-		if err := validResponse.VisitGetHeartbeatsIdResponse(w); err != nil {
+	} else if validResponse, ok := response.(GetHeartbeatsIDResponseObject); ok {
+		if err := validResponse.VisitGetHeartbeatsIDResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1363,25 +1363,25 @@ func (sh *strictHandler) PostProjects(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// DeleteProjectsId operation middleware
-func (sh *strictHandler) DeleteProjectsId(w http.ResponseWriter, r *http.Request, id UUID) {
-	var request DeleteProjectsIdRequestObject
+// DeleteProjectsID operation middleware
+func (sh *strictHandler) DeleteProjectsID(w http.ResponseWriter, r *http.Request, id UUID) {
+	var request DeleteProjectsIDRequestObject
 
-	request.Id = id
+	request.ID = id
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.DeleteProjectsId(ctx, request.(DeleteProjectsIdRequestObject))
+		return sh.ssi.DeleteProjectsID(ctx, request.(DeleteProjectsIDRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "DeleteProjectsId")
+		handler = middleware(handler, "DeleteProjectsID")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(DeleteProjectsIdResponseObject); ok {
-		if err := validResponse.VisitDeleteProjectsIdResponse(w); err != nil {
+	} else if validResponse, ok := response.(DeleteProjectsIDResponseObject); ok {
+		if err := validResponse.VisitDeleteProjectsIDResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1389,25 +1389,25 @@ func (sh *strictHandler) DeleteProjectsId(w http.ResponseWriter, r *http.Request
 	}
 }
 
-// GetProjectsId operation middleware
-func (sh *strictHandler) GetProjectsId(w http.ResponseWriter, r *http.Request, id UUID) {
-	var request GetProjectsIdRequestObject
+// GetProjectsID operation middleware
+func (sh *strictHandler) GetProjectsID(w http.ResponseWriter, r *http.Request, id UUID) {
+	var request GetProjectsIDRequestObject
 
-	request.Id = id
+	request.ID = id
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.GetProjectsId(ctx, request.(GetProjectsIdRequestObject))
+		return sh.ssi.GetProjectsID(ctx, request.(GetProjectsIDRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetProjectsId")
+		handler = middleware(handler, "GetProjectsID")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetProjectsIdResponseObject); ok {
-		if err := validResponse.VisitGetProjectsIdResponse(w); err != nil {
+	} else if validResponse, ok := response.(GetProjectsIDResponseObject); ok {
+		if err := validResponse.VisitGetProjectsIDResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1415,13 +1415,13 @@ func (sh *strictHandler) GetProjectsId(w http.ResponseWriter, r *http.Request, i
 	}
 }
 
-// PatchProjectsId operation middleware
-func (sh *strictHandler) PatchProjectsId(w http.ResponseWriter, r *http.Request, id UUID) {
-	var request PatchProjectsIdRequestObject
+// PatchProjectsID operation middleware
+func (sh *strictHandler) PatchProjectsID(w http.ResponseWriter, r *http.Request, id UUID) {
+	var request PatchProjectsIDRequestObject
 
-	request.Id = id
+	request.ID = id
 
-	var body PatchProjectsIdJSONRequestBody
+	var body PatchProjectsIDJSONRequestBody
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
 		return
@@ -1429,18 +1429,18 @@ func (sh *strictHandler) PatchProjectsId(w http.ResponseWriter, r *http.Request,
 	request.Body = &body
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.PatchProjectsId(ctx, request.(PatchProjectsIdRequestObject))
+		return sh.ssi.PatchProjectsID(ctx, request.(PatchProjectsIDRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "PatchProjectsId")
+		handler = middleware(handler, "PatchProjectsID")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(PatchProjectsIdResponseObject); ok {
-		if err := validResponse.VisitPatchProjectsIdResponse(w); err != nil {
+	} else if validResponse, ok := response.(PatchProjectsIDResponseObject); ok {
+		if err := validResponse.VisitPatchProjectsIDResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1465,13 +1465,13 @@ var swaggerSpec = []string{
 	"jxQIwm6mSRIVJvc+aymqNsqWb4RYb0qLqvxnT/GiStGHPGDNQF2nQQBam6Ujr7+TMetsaF5zLXpvBE0x",
 	"lIr/A7bCn+wYiRcpvwZ1B8oBs47U6ST+bZPL20k2cYlO45iqB+KTSy6YE9bPE+lc5y0ev6MIZGLKutQt",
 	"JIylXkTBXhg/SvawN99X9NktQXha4zCKlNTrGqoUsheiupORa47qyOcufOaRrQhtBTRz65Wr98hZllfQ",
-	"CBCWub2wzytybd+UUEVjQFDa2tS0/+rCkTMnCCH44qB0CsGmVhM/vyxcIqgt7PYCbZLnbhnGoreftIP6",
+	"CBCWub2wzyty7TWQUEVjQFDa2tS0/+rCkTMnCCH44qB0CsGmVhM/vyxcIqgt7PYCbZLnbhnGoreftIP6",
 	"bWI08kaHU/6bROdSpuItAZzD5qQaVA7QihK7+a7dGdMZYBAemNK9HEftwv92C+iR/E2thcFvE/imdEdm",
 	"yrNt98o2ww6Cr9RhNGbdtoO3HihgIJDTSB+0s2hOwMd+YjOUDQYNmebYAlrU4DqE6TTiQcFg8Qll7dgz",
 	"LtccYugpP00cR55XrEtJdaK7jT0NFF5r6Fn4dtsShGKFE0sG0X8w8Sx+0D7Cuad5p07nynuzpHfLgadk",
 	"dts+shB/HHiObd9zB551BLsb79lngPpmR56n6/448HwPA8968BNqKF1uLMzjF8APjOOrsr//RqflX9T7",
 	"anOOSfQmk8gQsUX7s1lksWkRhLGd+hwQLJFcoHYwpOgw6QiJTgGWQ6uxkdt/YBZ5VIyMmbskNbdsUexG",
-	"eYVD2ST7NwAA//8sld3HayQAAA==",
+	"eYVD2ST7NwAA///rrpeCayQAAA==",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file

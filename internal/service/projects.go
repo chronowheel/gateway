@@ -11,9 +11,28 @@ import (
 	"github.com/google/uuid"
 )
 
+var (
+	//go:embed sql/projects/create_one.sql
+	createOneProjectSQL string
+
+	//go:embed sql/projects/find_many.sql
+	findManyProjectsSQL string
+
+	//go:embed sql/projects/find_one.sql
+	findOneProjectSQL string
+
+	//go:embed sql/projects/delete_one.sql
+	deleteOneProjectSQL string
+
+	//go:embed sql/projects/update_one.sql
+	updateOneProjectSQL string
+
+	ErrProjectNotFound = errors.New("project not found")
+)
+
 type (
 	ProjectModel struct {
-		Id        uuid.UUID
+		ID        uuid.UUID
 		CreatedAt time.Time
 		UpdatedAt time.Time
 		Title     string
@@ -24,38 +43,19 @@ type (
 	}
 )
 
-var (
-	//go:embed sql/projects/create_one.sql
-	createOneProjectSql string
-
-	//go:embed sql/projects/find_many.sql
-	findManyProjectsSql string
-
-	//go:embed sql/projects/find_one.sql
-	findOneProjectSql string
-
-	//go:embed sql/projects/delete_one.sql
-	deleteOneProjectSql string
-
-	//go:embed sql/projects/update_one.sql
-	updateOneProjectSql string
-
-	ErrProjectNotFound = errors.New("project not found")
-)
-
 func (p *Projects) CreateOne(ctx context.Context, m *ProjectModel) error {
-	m.Id = uuid.New()
+	m.ID = uuid.New()
 	m.CreatedAt = time.Now()
 	m.UpdatedAt = time.Now()
 
 	args := []interface{}{
-		m.Id.String(),
+		m.ID.String(),
 		m.CreatedAt,
 		m.UpdatedAt,
 		m.Title,
 	}
 
-	if _, err := p.DB.ExecContext(ctx, createOneProjectSql, args...); err != nil {
+	if _, err := p.DB.ExecContext(ctx, createOneProjectSQL, args...); err != nil {
 		return fmt.Errorf("create project query error: %w", err)
 	}
 
@@ -66,13 +66,13 @@ func (p *Projects) FindOne(ctx context.Context, id uuid.UUID) (*ProjectModel, er
 	var m ProjectModel
 
 	args := []interface{}{
-		&m.Id,
+		&m.ID,
 		&m.Title,
 		&m.CreatedAt,
 		&m.UpdatedAt,
 	}
 
-	if err := p.DB.QueryRowContext(ctx, findOneProjectSql, id).Scan(args...); err != nil {
+	if err := p.DB.QueryRowContext(ctx, findOneProjectSQL, id).Scan(args...); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, ErrProjectNotFound
 		}
@@ -84,7 +84,7 @@ func (p *Projects) FindOne(ctx context.Context, id uuid.UUID) (*ProjectModel, er
 }
 
 func (p *Projects) FindMany(ctx context.Context) (res []*ProjectModel, err error) {
-	rows, err := p.DB.QueryContext(ctx, findManyProjectsSql)
+	rows, err := p.DB.QueryContext(ctx, findManyProjectsSQL)
 	if err != nil {
 		return nil, fmt.Errorf("find projects query error: %w", err)
 	}
@@ -98,7 +98,7 @@ func (p *Projects) FindMany(ctx context.Context) (res []*ProjectModel, err error
 		var m ProjectModel
 
 		args := []interface{}{
-			&m.Id,
+			&m.ID,
 			&m.CreatedAt,
 			&m.UpdatedAt,
 			&m.Title,
@@ -112,11 +112,10 @@ func (p *Projects) FindMany(ctx context.Context) (res []*ProjectModel, err error
 	}
 
 	return res, nil
-
 }
 
 func (p *Projects) DeleteOne(ctx context.Context, id uuid.UUID) error {
-	res, err := p.DB.ExecContext(ctx, deleteOneProjectSql, id)
+	res, err := p.DB.ExecContext(ctx, deleteOneProjectSQL, id)
 	if err != nil {
 		return fmt.Errorf("delete project query error: %w", err)
 	}
@@ -135,11 +134,11 @@ func (p *Projects) DeleteOne(ctx context.Context, id uuid.UUID) error {
 
 func (p *Projects) UpdateOne(ctx context.Context, m ProjectModel) error {
 	args := []interface{}{
-		m.Id.String(),
+		m.ID.String(),
 		m.Title,
 	}
 
-	res, err := p.DB.ExecContext(ctx, updateOneProjectSql, args...)
+	res, err := p.DB.ExecContext(ctx, updateOneProjectSQL, args...)
 	if err != nil {
 		return fmt.Errorf("update project query error: %w", err)
 	}

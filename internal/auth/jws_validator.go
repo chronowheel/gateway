@@ -31,7 +31,7 @@ func NewLocalValidator(publicKeyPath string) (JWSValidator, error) {
 		return nil, fmt.Errorf("failed to parse public key: %w", err)
 	}
 
-	if err := key.Set(jwk.KeyIDKey, KeyId); err != nil {
+	if err := key.Set(jwk.KeyIDKey, KeyID); err != nil {
 		return nil, fmt.Errorf("failed to assign key ID: %w", err)
 	}
 
@@ -51,10 +51,6 @@ func NewLocalValidator(publicKeyPath string) (JWSValidator, error) {
 }
 
 func (v *localValidator) ValidateJWS(ctx context.Context, tokenString string) (jwt.Token, error) {
-	if err := ctx.Err(); err != nil {
-		return nil, err
-	}
-
 	token, err := jwt.ParseString(tokenString, jwt.WithContext(ctx), jwt.WithKeySet(v.keySet), jwt.WithValidate(true))
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse token: %w", err)

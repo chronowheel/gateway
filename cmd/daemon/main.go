@@ -15,11 +15,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/clockwerk-labs/daemon/internal/api"
-	"github.com/clockwerk-labs/daemon/internal/api/middleware"
-	"github.com/clockwerk-labs/daemon/internal/auth"
-	"github.com/clockwerk-labs/daemon/internal/service"
-	"github.com/clockwerk-labs/daemon/web"
+	"github.com/chronowheel/gateway/internal/api"
+	"github.com/chronowheel/gateway/internal/api/middleware"
+	"github.com/chronowheel/gateway/internal/auth"
+	"github.com/chronowheel/gateway/internal/service"
+	"github.com/chronowheel/gateway/web"
 	"github.com/knadh/koanf/providers/env/v2"
 	"github.com/knadh/koanf/providers/posflag"
 	"github.com/knadh/koanf/v2"
@@ -28,8 +28,13 @@ import (
 	"github.com/spf13/pflag"
 )
 
+var (
+	//go:embed splash.txt
+	splash string
+)
+
 type Config struct {
-	Http struct {
+	HTTP struct {
 		Listen struct {
 			Address string `koanf:"address"`
 		} `koanf:"listen"`
@@ -47,11 +52,6 @@ type Config struct {
 		PrivateKeyPath string `koanf:"privkey"`
 	} `koanf:"jwt"`
 }
-
-var (
-	//go:embed splash.txt
-	splash string
-)
 
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
@@ -80,9 +80,9 @@ func main() {
 	}
 
 	if err := k.Load(env.Provider(".", env.Opt{
-		Prefix: "CLOCKWORK_",
+		Prefix: "GATEWAY_",
 		TransformFunc: func(k, v string) (string, any) {
-			k = strings.ReplaceAll(strings.ToLower(strings.TrimPrefix(k, "CLOCKWORK_")), "_", ".")
+			k = strings.ReplaceAll(strings.ToLower(strings.TrimPrefix(k, "GATEWAY_")), "_", ".")
 
 			if strings.Contains(v, " ") {
 				return k, strings.Split(v, " ")
@@ -125,7 +125,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	ti, err := auth.NewTokenIssuer(cfg.JWT.PrivateKeyPath, "clockwerk-daeomon")
+	ti, err := auth.NewTokenIssuer(cfg.JWT.PrivateKeyPath, "gateway")
 	if err != nil {
 		logger.Error("Error creating token issuer", "error", err)
 		os.Exit(1)
@@ -160,7 +160,7 @@ func main() {
 
 	mainMux := http.NewServeMux()
 
-	mainMux.HandleFunc("GET /swagger.json", func(w http.ResponseWriter, r *http.Request) {
+	mainMux.HandleFunc("GET /swagger.json", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 
 		if err := json.NewEncoder(w).Encode(swagger); err != nil {
@@ -168,7 +168,7 @@ func main() {
 		}
 	})
 
-	mainMux.HandleFunc("GET /docs", func(w http.ResponseWriter, r *http.Request) {
+	mainMux.HandleFunc("GET /docs", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 
 		if _, err := w.Write(web.SwaggerUI); err != nil {
@@ -179,8 +179,10 @@ func main() {
 	mainMux.Handle("/v1/", http.StripPrefix("/v1", jws(api.HandlerFromMux(strictHandler, http.NewServeMux()))))
 
 	server := http.Server{
-		Addr:    cfg.Http.Listen.Address,
-		Handler: requestLogger(mainMux),
+		Addr:              cfg.HTTP.Listen.Address,
+		Handler:           requestLogger(mainMux),
+		ReadTimeout:       5 * time.Second,
+		ReadHeaderTimeout: 5 * time.Second,
 	}
 
 	go func() {
@@ -190,7 +192,7 @@ func main() {
 	}()
 
 	fmt.Println(splash)
-	logger.Info("Started HTTP server", "address", cfg.Http.Listen.Address)
+	logger.Info("Started HTTP server", "address", cfg.HTTP.Listen.Address)
 
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)

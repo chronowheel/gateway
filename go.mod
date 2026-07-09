@@ -1,4 +1,4 @@
-module github.com/clockwerk-labs/daemon
+module github.com/chronowheel/gateway
 
 go 1.26.5
 

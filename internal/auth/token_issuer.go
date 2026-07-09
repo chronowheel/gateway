@@ -10,18 +10,18 @@ import (
 	"github.com/lestrrat-go/jwx/v3/jwt"
 )
 
+const (
+	EmailClaim       = "email"
+	PermissionsClaim = "perms"
+
+	KeyID = "ed25519-v1"
+)
+
 type (
 	TokenIssuer struct {
 		privateKey jwk.Key
 		issuer     string
 	}
-)
-
-const (
-	EmailClaim       = "email"
-	PermissionsClaim = "perms"
-
-	KeyId = "ed25519-v1"
 )
 
 func NewTokenIssuer(privateKeyPath string, issuer string) (*TokenIssuer, error) {
@@ -35,7 +35,7 @@ func NewTokenIssuer(privateKeyPath string, issuer string) (*TokenIssuer, error) 
 		return nil, fmt.Errorf("failed to parse private key: %w", err)
 	}
 
-	if err := key.Set(jwk.KeyIDKey, KeyId); err != nil {
+	if err := key.Set(jwk.KeyIDKey, KeyID); err != nil {
 		return nil, fmt.Errorf("failed to set kid: %w", err)
 	}
 

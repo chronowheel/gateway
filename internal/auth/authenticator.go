@@ -12,15 +12,20 @@ import (
 )
 
 const (
-	JWTClaimsContextKey = "jwt_claims"
-	BearerPrefix        = "Bearer "
-	BearerAuthScheme    = "bearerAuth"
+	BearerPrefix     = "Bearer "
+	BearerAuthScheme = "bearerAuth"
 )
 
 var (
+	JWTClaimsContextKey = contextKey{}
+
 	ErrNoAuthHeader      = errors.New("authorization header is missing")
 	ErrInvalidAuthHeader = errors.New("authorization header is malformed")
 	ErrClaimsInvalid     = errors.New("provided claims do not match expected scopes")
+)
+
+type (
+	contextKey struct{}
 )
 
 func NewAuthenticator(v JWSValidator) openapi3filter.AuthenticationFunc {
