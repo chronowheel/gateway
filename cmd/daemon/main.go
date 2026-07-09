@@ -138,14 +138,14 @@ func main() {
 	}
 
 	strictHandler := api.NewStrictHandler(&api.StrictServer{
-		AuthSvc: &service.Auth{
+		AuthSvc: &service.AuthImpl{
 			DB:          db,
 			TokenIssuer: ti,
 		},
-		ProjectSvc: &service.Projects{
+		ProjectSvc: &service.ProjectsImpl{
 			DB: db,
 		},
-		HeartbeatsSvc: &service.Heartbeats{
+		HeartbeatsSvc: &service.HeartbeatsImpl{
 			DB: db,
 		},
 	}, nil)

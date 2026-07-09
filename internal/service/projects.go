@@ -38,12 +38,20 @@ type (
 		Title     string
 	}
 
-	Projects struct {
+	Projects interface {
+		CreateOne(ctx context.Context, m *ProjectModel) error
+		FindOne(ctx context.Context, id uuid.UUID) (*ProjectModel, error)
+		FindMany(ctx context.Context) ([]*ProjectModel, error)
+		DeleteOne(ctx context.Context, id uuid.UUID) error
+		UpdateOne(ctx context.Context, m *ProjectModel) error
+	}
+
+	ProjectsImpl struct {
 		DB *sql.DB
 	}
 )
 
-func (p *Projects) CreateOne(ctx context.Context, m *ProjectModel) error {
+func (p *ProjectsImpl) CreateOne(ctx context.Context, m *ProjectModel) error {
 	m.ID = uuid.New()
 	m.CreatedAt = time.Now()
 	m.UpdatedAt = time.Now()
@@ -62,7 +70,7 @@ func (p *Projects) CreateOne(ctx context.Context, m *ProjectModel) error {
 	return nil
 }
 
-func (p *Projects) FindOne(ctx context.Context, id uuid.UUID) (*ProjectModel, error) {
+func (p *ProjectsImpl) FindOne(ctx context.Context, id uuid.UUID) (*ProjectModel, error) {
 	var m ProjectModel
 
 	args := []interface{}{
@@ -83,7 +91,7 @@ func (p *Projects) FindOne(ctx context.Context, id uuid.UUID) (*ProjectModel, er
 	return &m, nil
 }
 
-func (p *Projects) FindMany(ctx context.Context) (res []*ProjectModel, err error) {
+func (p *ProjectsImpl) FindMany(ctx context.Context) (res []*ProjectModel, err error) {
 	rows, err := p.DB.QueryContext(ctx, findManyProjectsSQL)
 	if err != nil {
 		return nil, fmt.Errorf("find projects query error: %w", err)
@@ -114,7 +122,7 @@ func (p *Projects) FindMany(ctx context.Context) (res []*ProjectModel, err error
 	return res, nil
 }
 
-func (p *Projects) DeleteOne(ctx context.Context, id uuid.UUID) error {
+func (p *ProjectsImpl) DeleteOne(ctx context.Context, id uuid.UUID) error {
 	res, err := p.DB.ExecContext(ctx, deleteOneProjectSQL, id)
 	if err != nil {
 		return fmt.Errorf("delete project query error: %w", err)
@@ -132,7 +140,7 @@ func (p *Projects) DeleteOne(ctx context.Context, id uuid.UUID) error {
 	return nil
 }
 
-func (p *Projects) UpdateOne(ctx context.Context, m ProjectModel) error {
+func (p *ProjectsImpl) UpdateOne(ctx context.Context, m *ProjectModel) error {
 	args := []interface{}{
 		m.ID.String(),
 		m.Title,

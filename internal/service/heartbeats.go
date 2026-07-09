@@ -41,12 +41,19 @@ type (
 		ScheduleValue  string
 	}
 
-	Heartbeats struct {
+	Heartbeats interface {
+		CreateOne(ctx context.Context, m *HeartbeatModel) (*HeartbeatModel, error)
+		DeleteOne(ctx context.Context, id uuid.UUID) error
+		FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel, error)
+		FindMany(ctx context.Context) (models []HeartbeatModel, err error)
+	}
+
+	HeartbeatsImpl struct {
 		DB *sql.DB
 	}
 )
 
-func (c *Heartbeats) CreateOne(ctx context.Context, m *HeartbeatModel) (*HeartbeatModel, error) {
+func (c *HeartbeatsImpl) CreateOne(ctx context.Context, m *HeartbeatModel) (*HeartbeatModel, error) {
 	m.ID = uuid.New()
 	m.CreatedAt = time.Now()
 	m.UpdatedAt = time.Now()
@@ -69,7 +76,7 @@ func (c *Heartbeats) CreateOne(ctx context.Context, m *HeartbeatModel) (*Heartbe
 	return m, nil
 }
 
-func (c *Heartbeats) DeleteOne(ctx context.Context, id uuid.UUID) error {
+func (c *HeartbeatsImpl) DeleteOne(ctx context.Context, id uuid.UUID) error {
 	res, err := c.DB.ExecContext(ctx, deleteOneHeartbeatSQL, id)
 	if err != nil {
 		return fmt.Errorf("delete heartbeat query error: %w", err)
@@ -87,7 +94,7 @@ func (c *Heartbeats) DeleteOne(ctx context.Context, id uuid.UUID) error {
 	return nil
 }
 
-func (c *Heartbeats) FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel, error) {
+func (c *HeartbeatsImpl) FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel, error) {
 	row := c.DB.QueryRowContext(ctx, findOneHeartbeatSQL, id)
 
 	var m HeartbeatModel
@@ -114,7 +121,7 @@ func (c *Heartbeats) FindOne(ctx context.Context, id uuid.UUID) (*HeartbeatModel
 	return &m, nil
 }
 
-func (c *Heartbeats) FindMany(ctx context.Context) (models []HeartbeatModel, err error) {
+func (c *HeartbeatsImpl) FindMany(ctx context.Context) (models []HeartbeatModel, err error) {
 	rows, err := c.DB.QueryContext(ctx, findManyHeartbeatsSQL)
 	if err != nil {
 		return nil, fmt.Errorf("find heartbeats query error: %w", err)

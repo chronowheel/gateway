@@ -19,13 +19,17 @@ var (
 )
 
 type (
-	Auth struct {
+	Auth interface {
+		Login(ctx context.Context, email, password string) (string, error)
+	}
+
+	AuthImpl struct {
 		DB          *sql.DB
 		TokenIssuer *auth.TokenIssuer
 	}
 )
 
-func (a *Auth) Login(ctx context.Context, email, password string) (string, error) {
+func (a *AuthImpl) Login(ctx context.Context, email, password string) (string, error) {
 	var id, passwordHash string
 	if err := a.DB.QueryRowContext(ctx, loginSQL, email).Scan(&id, &passwordHash); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {

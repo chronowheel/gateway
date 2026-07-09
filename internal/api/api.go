@@ -9,9 +9,9 @@ import (
 )
 
 type StrictServer struct {
-	AuthSvc       *service.Auth
-	ProjectSvc    *service.Projects
-	HeartbeatsSvc *service.Heartbeats
+	AuthSvc       service.Auth
+	ProjectSvc    service.Projects
+	HeartbeatsSvc service.Heartbeats
 }
 
 func (s *StrictServer) PostLogin(
@@ -127,7 +127,7 @@ func (s *StrictServer) PatchProjectsID(
 	ctx context.Context,
 	request PatchProjectsIDRequestObject,
 ) (PatchProjectsIDResponseObject, error) {
-	model := service.ProjectModel{
+	model := &service.ProjectModel{
 		ID:    request.ID,
 		Title: request.Body.Title,
 	}
